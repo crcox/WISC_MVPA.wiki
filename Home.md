@@ -1,6 +1,6 @@
 # SOS Lasso wiki
 ## How To:
-Run SOS Lasso on HTCondor
+- [Run SOS Lasso on HTCondor](../HTCondor)
 
 ## What is SOS Lasso?
 **SOS Lasso** implements a penalty for structured sparsity. Features are a assigned to (potentially overlapping) groups a priori. These groups affect the regularization penalty, such that the weight associated with a feature (`Feature A`) contributes less to the overall penalty as the number of non-zero weighted features increases within the group containing `Feature A`. This penalty is applied in addition to an `L1` penalty, and the two kinds of penalty can be independently adjusted to fit the data.
