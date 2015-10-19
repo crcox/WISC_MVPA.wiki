@@ -109,7 +109,7 @@ It's complicated, and it may be best to seek answers on a "need to know" basis r
 The first place you should go to start reading up on HTCondor is the UW-Madison Center for High Throughput Computing website: <http://chtc.cs.wisc.edu/>. They are working hard to provide high-level documentation that is suitable for scientists and people new to HTCondor.  However, it may be necessary to go deeper. Here is a curated sample of resources I have found especially helpful in learning about HTCondor and developing submit and dag files. 
 
 ### The Manual
-The manual is a bit overwhelming, but are great and thorough reference. The comprehensiveness of the man pages might be their greatest barrier to use for a someone new to HTCondor. But as you get more comfortable with HTCondor, these pages will become powerful and enlightening resources. While there are many pages, these are the most critical.
+The manual is a bit overwhelming, but is a great and thorough reference. The comprehensiveness of the man pages might be their greatest barrier to use for a someone new to HTCondor. But as you get more comfortable with HTCondor, these pages will become powerful and enlightening resources. While there are many pages, these are the most critical.
 
 - [DAGMan Applications](http://research.cs.wisc.edu/htcondor/manual/v7.8/2_10DAGMan_Applications.html): A very helpful document describing what DAGs are and how to use them. When getting started, this is arguably the single most important document.
 - [condor_q](http://research.cs.wisc.edu/htcondor/manual/current/condor_q.html): For monitoring active jobs. On the surface, it is a simple function. However, lots of functionality has been built into it. To get the most out of `condor_q` this page is indispensable. 
