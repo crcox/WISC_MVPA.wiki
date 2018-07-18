@@ -12,7 +12,7 @@ The following is an excerpt from Rao, Nowak, Cox, and Rogers 2015. Please see ou
 # Publications
 ## Citations for SOS Lasso
 
-Please cite the 2015 paper is you apply SOS Lasso to your data. The linked code is maintained and distributed by Nikhil Rao, who designed and implemented the core algorithm and novel regularization.
+Please cite the 2015 paper if you apply SOS Lasso to your data. The linked code is maintained and distributed by Nikhil Rao, who designed and implemented the core algorithm and novel regularization.
 
 There is not yet a publication to cite describing the WISC MVPA workflow (watch this space!).
 
