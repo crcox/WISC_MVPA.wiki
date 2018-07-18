@@ -82,7 +82,7 @@ While writing a submit file by hand is fine if you only want to run a couple job
 ```{bash}
 # creates numbered and shared folders, and
 # generates/copies all files into place
-setupJobs.py stub.yamlsweep.dag.
+setupJobs.py stub.yaml
 
 # Launches all jobs, as listed in the DAG
 condor_submit_dag sweep.dag
