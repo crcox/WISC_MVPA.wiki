@@ -80,8 +80,11 @@ For more on submit files, see CHTC's [Hello Word](http://chtc.cs.wisc.edu/hellow
 While writing a submit file by hand is fine if you only want to run a couple jobs, that stops being a viable approach if you want to run hundreds or thousands of jobs. Fortunately, this is a process that is easily scripted. My [`condortools`](https://github.com/crcox/condortools) repo has some programs in Python and Perl that make it easy to write a single `yaml` file that is parsed into thousands of individual `json` configuration files, each in a numbered folder, one per job. Code and (small) data files that are shared across jobs can placed in a folder called `./shared/`. See the Readme for that repo for examples and a description of their intended use. Simply put, these can be run on the submit node to set up a full directory and file structure in as few as two commands, and the whole batch of jobs can be executed at once with a single additional command. It would look like this:
 
 ```{bash}
-expandStub_yaml.py stub.yaml # creates master.yaml
-setupJobs_yaml.py master.yaml # creates numbered and shared folders, and generates/copies all files into place, including sweep.dag.
+# creates numbered and shared folders, and
+# generates/copies all files into place
+setupJobs.py stub.yamlsweep.dag.
+
+# Launches all jobs, as listed in the DAG
 condor_submit_dag sweep.dag
 ```
 
