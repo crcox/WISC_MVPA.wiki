@@ -1,4 +1,4 @@
-# HTCondor
+# Using HTCondor for High Throughput Computing
 > [**HTCondor**](https://research.cs.wisc.edu/htcondor/) is a specialized workload management system for compute-intensive jobs. Like other full-featured batch systems, HTCondor provides a job queueing mechanism, scheduling policy, priority scheme, resource monitoring, and resource management. Users submit their serial or parallel jobs to HTCondor, HTCondor places them into a queue, chooses when and where to run the jobs based upon a policy, carefully monitors their progress, and ultimately informs the user upon completion.
 
 <https://research.cs.wisc.edu/htcondor/description.html>
@@ -16,7 +16,7 @@ HTCondor runs many iterations of an analysis in parallel across as many machines
 
 Once solutions have been implemented for each of these 5 steps, the workflow becomes straightforward and efficient. However, implementing these solutions takes some care and forethought. I will describe my solutions to each step to serve as a template or inspiration for others who aim to implement these steps for their own project.
 
-##1. Hosting data and code
+## 1. Hosting data and code
 Before addressing the issue, let's establish some vocabulary.
 
 - **Submit Node**: This is a machine that interfaces with HTCondor. Jobs are launched from here using `condor_submit` and `condor_submit_dag`, and other commands are available to interact with jobs that are running and in the queue. HTCondor manages the connections and transactions of data between a submit node and _execute nodes_, so you do not have to think about those details.
@@ -62,7 +62,7 @@ done < ALLURLS
 
 `URLS` is a file containing a list of urls specific to a particular job, and `URLS_SHARED` is a file containing a list of urls that are shared among a batch of jobs. `URLS` would have been a file in `./0000/`, for example, and `URLS_SHARED` would have been a file in `./shared/`. To be more accurate, in this precise case my script assumes that the urls are actually relative to the SQUID proxy mount. All this code does is concatenate these two files, loop over the individual urls, and `wget` each file. One could build in quality assurance.
 
-##2. Defining jobs
+## 2. Defining jobs
 Once your data are in the right places and you have a plan for getting it to the execute nodes, it is time define jobs. By job, I mean a combination of data, code, and parameters that will be sent as a bundle to an execute node.
 
 A "submit file" is a file of instructions that is parsed by `condor_submit` to create a Class Ad and to control what is transferred from the submit node to the execute node(s). It is possible to submit several jobs from a single submit file, but in my solution there is a one-to-one relationship between jobs and submit files. Within a submit file, you specify things like:
